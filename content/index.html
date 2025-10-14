@@ -5,11 +5,17 @@
 [! include "_includes/main.html" !]
 </div>
 
-<details class="default-flow">
-<summary>Details</summary>
-  <h3>Description</h3>
-  [! include "_includes/description.html" !]
 
+<div class="project-wrapper">
+  This one is mostly about testing the <code>.fetchSVG()</code>
+  function for the next iteration of <a href="https://bitty.alanwsmith.com/">bitty</a>.
+  It loads an SVG from an external file but still 
+  provides the ability to style it with 
+  CSS. 
+</div>
+
+<details class="default-flow" open>
+<summary>The Code</summary>
   <h3>The HTML</h3>
   <pre class="code-block"><code>[@- highlight_file("_includes/main.html")|safe -@]</code></pre>
 

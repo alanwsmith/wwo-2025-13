@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Overview - Weird Web October 2025 - Day 0</title>
-    <meta property="og:title" content="Overview - Weird Web October 2025 - Day 0" />
+    <title>Upside-down - Weird Web October 2025 - Day 13</title>
+    <meta property="og:title" content="Upside-down - Weird Web October 2025 - Day 13" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <meta name="description" content="" />
     <meta property="og:description" content="" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://wwo-2025-0.alanwsmith.com/" />
-    <meta property="og:image" content="https://res.cloudinary.com/awsimages/image/upload/c_fit,co_rgb:ffffff,l_text:Aldrich_42_bold:0 - Overview/fl_layer_apply,g_north_west,x_230,y_488/wwo-2025-base-og-image_tumugk.png" />
+    <meta property="og:url" content="https://wwo-2025-13.alanwsmith.com/" />
+    <meta property="og:image" content="https://res.cloudinary.com/awsimages/image/upload/c_fit,co_rgb:ffffff,l_text:Aldrich_42_bold:13 - Upside-down/fl_layer_apply,g_north_west,x_230,y_488/wwo-2025-base-og-image_tumugk.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
@@ -1408,7 +1408,10 @@ video {
 }    </style>
 
     <style>
-/* no extra styles for this site */    </style>
+svg {
+  stroke: var(--reverse);
+  max-height: 50vh;
+}    </style>
 
     <script>
     class State{}
@@ -1431,7 +1434,7 @@ video {
           const replacements = [
             ["DAY", day]
           ];
-          if (day !== 0) {
+          if (day !== 13) {
             el.appendChild(this.api.useTemplate(
               templates["dayLink"], replacements
             ));
@@ -1450,6 +1453,12 @@ video {
 
     <script>
 window.PageContent = class {
+  async init(_event, el) {
+    const svg = await this.api.fetchSVG(
+      "/images/this-side-up.svg",
+    );
+    el.appendChild(svg);
+  }
 };    </script>
 
   </head>
@@ -1466,7 +1475,7 @@ window.PageContent = class {
         </style>
       </noscript>
       <header class="default-wrapper xlarge-bottom-margin">
-        <h1>Overview</h1>
+        <h1>Upside-down</h1>
         <div class="small-font accent-bottom-border"><a href="https://wwo-2025-0.alanwsmith.com/">Weird Web October 2025</a>
           | 
           <a href="https://wwo-2025-0.alanwsmith.com/">Overview</a>
@@ -1475,31 +1484,47 @@ window.PageContent = class {
       </header>
       <main class="default-width">
 <div class="project-wrapper">
-<bitty-2-0 data-connect="PageContent">
-<p>
-  This is a placeholder for day 0
-  of <a href="https://weirdweboctober.website/">Weird Web October 2025</a>. 
-</p>
+<bitty-2-0 
+  data-connect="PageContent" 
+  data-send="init">
+
+  <div data-receive="init"></div>
 </bitty-2-0>
 </div>
 
-<details class="default-flow">
-<summary>Details</summary>
-  <h3>Description</h3>
-<p>TODO: Write the description</p>
+
+<div class="project-wrapper">
+  This one is mostly about testing the <code>.fetchSVG()</code>
+  function for the next iteration of <a href="https://bitty.alanwsmith.com/">bitty</a>.
+  It loads an SVG from an external file but still 
+  provides the ability to style it with 
+  CSS. 
+</div>
+
+<details class="default-flow" open>
+<summary>The Code</summary>
   <h3>The HTML</h3>
-  <pre class="code-block"><code><span class="line-marker"></span><span class="text html basic"><span class="meta tag custom html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag custom html">bitty-2-0</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">data-connect</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>PageContent<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
-<span class="line-marker"></span>  This is a placeholder for day [@ day_num @]
-<span class="line-marker"></span>  of <span class="meta tag inline a html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag inline a html">a</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">href</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>https://weirdweboctober.website/<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>Weird Web October 2025<span class="meta tag inline a html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag inline a html">a</span><span class="punctuation definition tag end html">&gt;</span></span>. 
-<span class="line-marker"></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">p</span><span class="punctuation definition tag end html">&gt;</span></span>
+  <pre class="code-block"><code><span class="line-marker"></span><span class="text html basic"><span class="meta tag custom html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag custom html">bitty-2-0</span> 
+<span class="line-marker"></span>  <span class="meta attribute-with-value html"><span class="entity other attribute-name html">data-connect</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>PageContent<span class="punctuation definition string end html">&quot;</span></span></span> 
+<span class="line-marker"></span>  <span class="meta attribute-with-value html"><span class="entity other attribute-name html">data-send</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>init<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span>
+<span class="line-marker"></span>
+<span class="line-marker"></span>  <span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;</span><span class="entity name tag block any html">div</span> <span class="meta attribute-with-value html"><span class="entity other attribute-name html">data-receive</span><span class="punctuation separator key-value html">=</span></span><span class="meta attribute-with-value html"><span class="string quoted double html"><span class="punctuation definition string begin html">&quot;</span>init<span class="punctuation definition string end html">&quot;</span></span></span><span class="punctuation definition tag end html">&gt;</span></span><span class="meta tag block any html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag block any html">div</span><span class="punctuation definition tag end html">&gt;</span></span>
 <span class="line-marker"></span><span class="meta tag custom html"><span class="punctuation definition tag begin html">&lt;/</span><span class="entity name tag custom html">bitty-2-0</span><span class="punctuation definition tag end html">&gt;</span></span></span></code></pre>
 
   <h3>The CSS</h3>
-  <pre class="code-block"><code><span class="line-marker"></span><span class="source css"><span class="comment block css"><span class="punctuation definition comment css">/*</span> no extra styles for this site <span class="punctuation definition comment css">*/</span></span></span></code></pre>
+  <pre class="code-block"><code><span class="line-marker"></span><span class="source css"><span class="meta selector css"><span class="entity name tag css">svg</span> </span><span class="meta property-list css"><span class="punctuation section property-list css">{</span>
+<span class="line-marker"></span>  <span class="meta property-name css"><span class="support type property-name css">stroke</span></span><span class="punctuation separator key-value css">:</span><span class="meta property-value css"> </span><span class="meta property-value css"><span class="meta function-call css"><span class="support function var css">var</span><span class="meta group css"><span class="punctuation definition group begin css">(</span><span class="support type custom-property css"><span class="punctuation definition custom-property css">--</span><span class="support type custom-property name css">reverse</span></span></span><span class="meta group css"><span class="punctuation definition group end css">)</span></span></span></span><span class="punctuation terminator rule css">;</span>
+<span class="line-marker"></span>  <span class="meta property-name css"><span class="support type property-name css">max-height</span></span><span class="punctuation separator key-value css">:</span><span class="meta property-value css"> </span><span class="meta property-value css"><span class="constant numeric css">50<span class="keyword other unit css">vh</span></span></span><span class="punctuation terminator rule css">;</span>
+<span class="line-marker"></span></span><span class="punctuation section property-list css">}</span></span></code></pre>
 
   <h3>The JavaScript</h3>
   <pre class="code-block"><code><span class="line-marker"></span><span class="source js"><span class="support type object dom js">window</span><span class="punctuation accessor js">.</span><span class="meta property object js">PageContent</span> <span class="keyword operator assignment js">=</span> <span class="meta class js"><span class="storage type class js">class</span> <span class="meta class js"><span class="meta block js"><span class="punctuation section block js">{</span></span></span></span><span class="meta class js"><span class="meta block js">
+<span class="line-marker"></span>  <span class="meta function declaration js"><span class="entity name function js">async</span><span class="meta function declaration js"> </span></span><span class="meta function declaration js"><span class="entity name function js">init</span><span class="punctuation section group begin js">(</span><span class="variable parameter function js">_event</span><span class="punctuation separator parameter function js">,</span> <span class="variable parameter function js">el</span><span class="punctuation section group end js">)</span><span class="meta function declaration js"> </span></span><span class="meta block js"><span class="punctuation section block js">{</span>
+<span class="line-marker"></span>    <span class="storage type js">const</span> <span class="variable other readwrite js">svg</span> <span class="keyword operator assignment js">=</span> <span class="variable other readwrite js">await</span> <span class="variable language this js">this</span><span class="punctuation accessor js">.</span><span class="meta property object js">api</span><span class="punctuation accessor js">.</span><span class="meta function-call method js"><span class="variable function js">fetchSVG</span><span class="meta group js"><span class="punctuation section group js">(</span>
+<span class="line-marker"></span>      <span class="string quoted double js"><span class="punctuation definition string begin js">&quot;</span>/images/this-side-up.svg<span class="punctuation definition string end js">&quot;</span></span><span class="punctuation separator comma js">,</span>
+<span class="line-marker"></span>    </span><span class="meta group js"><span class="punctuation section group js">)</span></span></span><span class="punctuation terminator statement js">;</span>
+<span class="line-marker"></span>    <span class="variable other object js">el</span><span class="punctuation accessor js">.</span><span class="meta function-call method js"><span class="support function dom js">appendChild</span><span class="meta group js"><span class="punctuation section group js">(</span><span class="variable other readwrite js">svg</span></span><span class="meta group js"><span class="punctuation section group js">)</span></span></span><span class="punctuation terminator statement js">;</span>
+<span class="line-marker"></span>  <span class="punctuation section block js">}</span></span>
 <span class="line-marker"></span><span class="punctuation section block js">}</span></span></span><span class="punctuation terminator statement js">;</span></span></code></pre>
 
 </details>
@@ -1509,10 +1534,10 @@ window.PageContent = class {
       <footer>
         <div class="small-font">
           <div>
-            made by <a href="https://www.alanwsmith.com/">alan w smith</a>
+            from <a href="https://www.alanwsmith.com/">alan w smith</a>
           </div>
           <a href="https://wwo-2025-0.alanwsmith.com/">overview</a> ~
-          <a href="https://github.com/alanwsmith/wwo-2025-0">source</a> ~
+          <a href="https://github.com/alanwsmith/wwo-2025-13">source</a> ~
           <a href="https://socials.alanwsmith.com/">socials</a> ~
           <a href="https://links.alanwsmith.com/">other projects</a>
         </div>
